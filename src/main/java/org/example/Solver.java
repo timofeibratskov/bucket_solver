@@ -5,6 +5,7 @@ public class Solver {
     private final Bucket bucket1;
     private final Bucket bucket2;
     private final Printer printer;
+    private final WaterCounter waterCount;
 
     public void solve() {
 
@@ -13,15 +14,18 @@ public class Solver {
                 if (target == bucket1.getCapacity() + bucket2.getCapacity()) {
 
                     printer.print("С помощью двух ведер " + bucket1.getCapacity() + " л и " + bucket2.getCapacity() + "л можно плучить цель (" + target + ")л сразу");
+                    waterCount.addForCounting(target);
                     break;
                 }
                 if (target == bucket1.getCapacity() || target == bucket2.getCapacity()) {
 
                     printer.print("цель (" + target + ")л можно получить сразу из одного ведра");
+                    waterCount.addForCounting(target);
                     break;
                 }
                 if (bucket1.getCurrent() == 0) {
                     bucket1.fill();
+                    waterCount.addForCounting(bucket1.getCurrent());
                     printer.print("Наполнили " + bucket1.getCapacity() + "л ведро");
                 }
 
@@ -33,10 +37,10 @@ public class Solver {
                     bucket2.empty();
                     printer.print("Опустошили " + bucket2.getCapacity() + "л ведро");
                     printer.print(bucket1.getCurrent() + "/" + bucket1.getCapacity() + " | " + bucket2.getCurrent() + "/" + bucket2.getCapacity());
-
                 }
             }
             printer.print("Решено!");
+            printer.print("Воды использовано: " + waterCount.getWaterCount());
         } else {
             printer.print("нет решения!");
         }
@@ -55,6 +59,7 @@ public class Solver {
         this.bucket1 = new Bucket(capacity1);
         this.bucket2 = new Bucket(capacity2);
         this.printer = printer;
+        this.waterCount = new WaterCounter();
     }
 }
 
