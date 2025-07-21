@@ -40,7 +40,7 @@ public class Solver {
                 }
             }
             printer.print("Решено!");
-            printer.print("Воды использовано: " + waterCount.getWaterCount());
+            printer.print("Воды использовано: " + waterCount.getWaterCount()+"л");
         } else {
             printer.print("нет решения!");
         }

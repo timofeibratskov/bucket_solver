@@ -14,16 +14,20 @@ public class Bucket {
     }
 
     public int pourInto(Bucket other) {
-        int pouredAmount = other.addWater(current);
-        current -= pouredAmount;
-        return pouredAmount;
-    }
-
-    private int addWater(int amount) {
-        int availableSpace = capacity - current;
-        int added = Math.min(amount, availableSpace);
-        current += added;
-        return added;
+        if (this == other) return 0;
+        int availableSpace = other.getCapacity() - other.getCurrent();
+        if (availableSpace == 0) return 0;
+        else if (this.getCurrent() == availableSpace) {
+            other.setCurrent(this.getCurrent());
+            this.empty();
+            return availableSpace;
+        } else {
+            int v = this.getCurrent() - availableSpace;
+            other.setCurrent(this.getCurrent());
+            this.empty();
+            this.setCurrent(v);
+            return availableSpace;
+        }
     }
 
     public Bucket(int capacity) {
@@ -37,6 +41,15 @@ public class Bucket {
 
     public int getCurrent() {
         return current;
+    }
+
+    public void setCurrent(int v) {
+        if (v <= 0) {
+            return;
+        }
+        if ((this.getCapacity() - this.getCurrent()) >= v) {
+            this.current += v;
+        } else this.fill();
     }
 }
 
