@@ -16,10 +16,15 @@ public class App {
         int capacity1 = getInteger("Объем первого ведра (л): ");
         int capacity2 = getInteger("Объем второго ведра (л): ");
         int target = getInteger("Цель набрать (л): ");
-
-        Solver solver = new Solver(target, capacity1, capacity2, printer);
-        solver.solve();
+        if (capacity1 > capacity2) {
+            Solver solver = new Solver(target, capacity1, capacity2, printer);
+            solver.solve();
+        } else {
+            Solver solver = new Solver(target, capacity2, capacity1, printer);
+            solver.solve();
+        }
     }
+
 
     public int getInteger(String message) {
         int value;

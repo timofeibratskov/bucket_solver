@@ -13,21 +13,21 @@ public class Bucket {
         current = 0;
     }
 
-    public int pourInto(Bucket other) {
-        if (this == other) return 0;
-        int availableSpace = other.getCapacity() - other.getCurrent();
-        if (availableSpace == 0) return 0;
-        else if (this.getCurrent() == availableSpace) {
-            other.setCurrent(this.getCurrent());
-            this.empty();
-            return availableSpace;
+    public int pourInto(Bucket other) {//a.перелитьВ(b)
+        if (this.current - other.current < other.getCapacity()) {
+            int availableSpace = this.capacity - this.current;
+            int amount = Math.min(availableSpace, other.getCurrent());
+            other.empty();
+            this.current += amount;
+            return amount;
         } else {
-            int v = this.getCurrent() - availableSpace;
-            other.setCurrent(this.getCurrent());
-            this.empty();
-            this.setCurrent(v);
-            return availableSpace;
+            int availableSpace = other.capacity - other.current;
+            int amount = Math.min(availableSpace, this.getCurrent());
+            other.fill();
+            this.current -= amount;
+            return amount;
         }
+
     }
 
     public Bucket(int capacity) {
@@ -41,15 +41,6 @@ public class Bucket {
 
     public int getCurrent() {
         return current;
-    }
-
-    public void setCurrent(int v) {
-        if (v <= 0) {
-            return;
-        }
-        if ((this.getCapacity() - this.getCurrent()) >= v) {
-            this.current += v;
-        } else this.fill();
     }
 }
 
