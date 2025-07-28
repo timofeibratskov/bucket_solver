@@ -9,11 +9,16 @@ public class Bucket {
         current = capacity;
     }
 
+    @Override
+    public String toString() {
+        return this.current + "/" + this.capacity;
+    }
+
     public void empty() {
         current = 0;
     }
 
-    public int pourInto(Bucket other) {//a.перелитьВ(b)
+    public int pourInto(Bucket other) {
         if (this.current - other.current < other.getCapacity()) {
             int availableSpace = this.capacity - this.current;
             int amount = Math.min(availableSpace, other.getCurrent());
@@ -27,7 +32,6 @@ public class Bucket {
             this.current -= amount;
             return amount;
         }
-
     }
 
     public Bucket(int capacity) {
