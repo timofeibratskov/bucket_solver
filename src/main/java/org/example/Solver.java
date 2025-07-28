@@ -12,41 +12,35 @@ public class Solver {
         if (isSolver()) {
             while (bucket1.getCurrent() != target && bucket2.getCurrent() != target) {
                 if (target == bucket1.getCapacity() + bucket2.getCapacity()) {
-                    printer.print("С помощью двух ведер " + bucket1.getCapacity() + " л и " + bucket2.getCapacity() + "л можно получить цель (" + target + ")л сразу");
+                    printer.print(String.format(Messages.TARGET_FROM_TWO_BUCKETS, bucket1.getCapacity(), bucket2.getCapacity(), target));
                     waterCount.addForCounting(target);
                     break;
                 }
                 if (target == bucket1.getCapacity() || target == bucket2.getCapacity()) {
-                    printer.print("цель (" + target + ")л можно получить сразу из одного ведра");
+                    printer.print(String.format(Messages.TARGET_FROM_ONE_BUCKET, target));
                     waterCount.addForCounting(target);
                     break;
                 }
                 if (bucket1.getCurrent() == 0) {
                     bucket1.fill();
                     waterCount.addForCounting(bucket1.getCurrent());
-                    printer.print("Наполнили " + bucket1.getCapacity() + "л ведро");
+                    printer.print(String.format(Messages.FILLED_BUCKET, bucket1.getCapacity()));
                 }
-                int perelitoVodichki;
                 if (bucket1.getCurrent() < bucket2.getCapacity()) {
-                    perelitoVodichki = bucket2.pourInto(bucket1);
-                    printer.print("Перелили " + perelitoVodichki + "л из " + bucket1.getCapacity() + "л в " + bucket2.getCapacity() + "л");
-                    printer.print(bucket1.getCurrent() + "/" + bucket1.getCapacity() + " | " + bucket2.getCurrent() + "/" + bucket2.getCapacity());
+                    printer.print(String.format(Messages.POURED_WATER, bucket2.pourInto(bucket1), bucket1.getCapacity(), bucket2.getCapacity()));
                 } else {
-                    perelitoVodichki = bucket1.pourInto(bucket2);
-                    printer.print("Перелили " + perelitoVodichki + "л из " + bucket2.getCapacity() + "л в " + bucket1.getCapacity() + "л");
-
-                    printer.print(bucket1.getCurrent() + "/" + bucket1.getCapacity() + " | " + bucket2.getCurrent() + "/" + bucket2.getCapacity());
+                    printer.print(String.format(Messages.POURED_WATER, bucket1.pourInto(bucket2), bucket2.getCapacity(), bucket1.getCapacity()));
                 }
+                printer.print(String.format(Messages.CURRENT_BUCKET_STATE, bucket1, bucket2));
                 if (bucket2.getCurrent() == bucket2.getCapacity()) {
                     bucket2.empty();
-                    printer.print("Опустошили " + bucket2.getCapacity() + "л ведро");
-                    printer.print(bucket1.getCurrent() + "/" + bucket1.getCapacity() + " | " + bucket2.getCurrent() + "/" + bucket2.getCapacity());
+                    printer.print(String.format(Messages.EMPTIED_BUCKET, bucket2.getCapacity()));
                 }
             }
-            printer.print("Решено!");
-            printer.print("Воды использовано: " + waterCount.getWaterCount() + "л");
+            printer.print(Messages.SOLVED);
+            printer.print(String.format(Messages.WATER_USED, waterCount.getWaterCount()));
         } else {
-            printer.print("Нет решения!");
+            printer.print(Messages.NO_SOLUTION);
         }
     }
 

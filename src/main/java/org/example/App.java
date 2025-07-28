@@ -13,18 +13,17 @@ public class App {
     }
 
     public void run() {
-        int capacity1 = getInteger("Объем первого ведра (л): ");
-        int capacity2 = getInteger("Объем второго ведра (л): ");
-        int target = getInteger("Цель набрать (л): ");
+        int capacity1 = getInteger(String.format(Messages.INPUT_VOLUME_FOR_BUCKET,1));
+        int capacity2 = getInteger(String.format(Messages.INPUT_VOLUME_FOR_BUCKET,2));
+        int target = getInteger(Messages.INPUT_TARGET);
+        Solver solver;
         if (capacity1 > capacity2) {
-            Solver solver = new Solver(target, capacity1, capacity2, printer);
-            solver.solve();
+            solver = new Solver(target, capacity1, capacity2, printer);
         } else {
-            Solver solver = new Solver(target, capacity2, capacity1, printer);
-            solver.solve();
+            solver = new Solver(target, capacity2, capacity1, printer);
         }
+        solver.solve();
     }
-
 
     public int getInteger(String message) {
         int value;
@@ -34,9 +33,9 @@ public class App {
                 value = scanner.nextInt();
                 if (value > 0) {
                     return value;
-                } else printer.print("Ошибка. Число ниже нуля. Повтори ввод.");
+                } else printer.print(Messages.NEGATIVE_INPUT);
             } catch (InputMismatchException e) {
-                printer.print("Ошибка: Некорректный ввод. Пожалуйста, введите целое число.");
+                printer.print(Messages.INVALID_INPUT);
                 scanner.next();
             }
         }
