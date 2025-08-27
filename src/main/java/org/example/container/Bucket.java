@@ -1,11 +1,11 @@
-package org.example;
+package org.example.container;
 
 
-public class Bucket {
+public class Bucket extends AbstractContainer {
     private final int capacity;
     private int current;
 
-    public void fill() {
+    protected void fill() {
         current = capacity;
     }
 
@@ -18,6 +18,7 @@ public class Bucket {
         current = 0;
     }
 
+    @Override
     public int pourInto(Bucket other) {
         if (this.current - other.current < other.getCapacity()) {
             int availableSpace = this.capacity - this.current;

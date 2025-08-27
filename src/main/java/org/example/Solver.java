@@ -1,11 +1,14 @@
 package org.example;
 
+import org.example.container.Bucket;
+import org.example.container.Well;
+
 public class Solver {
     private final int target;
     private final Bucket bucket1;
     private final Bucket bucket2;
     private final Printer printer;
-    private final WaterCounter waterCount;
+    private final Well well;
 
     public void solve() {
 
@@ -13,17 +16,17 @@ public class Solver {
             while (bucket1.getCurrent() != target && bucket2.getCurrent() != target) {
                 if (target == bucket1.getCapacity() + bucket2.getCapacity()) {
                     printer.print(String.format(Messages.TARGET_FROM_TWO_BUCKETS, bucket1.getCapacity(), bucket2.getCapacity(), target));
-                    waterCount.addForCounting(target);
+                    well.pourInto(bucket1);
+                    well.pourInto(bucket2);
                     break;
                 }
                 if (target == bucket1.getCapacity() || target == bucket2.getCapacity()) {
                     printer.print(String.format(Messages.TARGET_FROM_ONE_BUCKET, target));
-                    waterCount.addForCounting(target);
+                    well.pourInto(bucket1.getCapacity() == target ? bucket1 : bucket2);
                     break;
                 }
                 if (bucket1.getCurrent() == 0) {
-                    bucket1.fill();
-                    waterCount.addForCounting(bucket1.getCurrent());
+                    well.pourInto(bucket1);
                     printer.print(String.format(Messages.FILLED_BUCKET, bucket1.getCapacity()));
                 }
                 if (bucket1.getCurrent() < bucket2.getCapacity()) {
@@ -38,7 +41,7 @@ public class Solver {
                 }
             }
             printer.print(Messages.SOLVED);
-            printer.print(String.format(Messages.WATER_USED, waterCount.getWaterCount()));
+            printer.print(String.format(Messages.WATER_USED, well.getWaterCount()));
         } else {
             printer.print(Messages.NO_SOLUTION);
         }
@@ -57,6 +60,6 @@ public class Solver {
         this.bucket1 = new Bucket(capacity1);
         this.bucket2 = new Bucket(capacity2);
         this.printer = printer;
-        this.waterCount = new WaterCounter();
+        this.well = new Well();
     }
 }
