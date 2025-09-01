@@ -25,6 +25,10 @@ public class Solver {
                     well.pourInto(bucket1.getCapacity() == target ? bucket1 : bucket2);
                     break;
                 }
+                if (bucket2.getCurrent() == bucket2.getCapacity()) {
+                    bucket2.empty();
+                    printer.print(String.format(Messages.EMPTIED_BUCKET, bucket2.getCapacity()));
+                }
                 if (bucket1.getCurrent() == 0) {
                     well.pourInto(bucket1);
                     printer.print(String.format(Messages.FILLED_BUCKET, bucket1.getCapacity()));
@@ -35,10 +39,7 @@ public class Solver {
                     printer.print(String.format(Messages.POURED_WATER, bucket1.pourInto(bucket2), bucket2.getCapacity(), bucket1.getCapacity()));
                 }
                 printer.print(String.format(Messages.CURRENT_BUCKET_STATE, bucket1, bucket2));
-                if (bucket2.getCurrent() == bucket2.getCapacity()) {
-                    bucket2.empty();
-                    printer.print(String.format(Messages.EMPTIED_BUCKET, bucket2.getCapacity()));
-                }
+
             }
             printer.print(Messages.SOLVED);
             printer.print(String.format(Messages.WATER_USED, well.getWaterCount()));

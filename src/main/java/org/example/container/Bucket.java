@@ -2,32 +2,53 @@ package org.example.container;
 
 
 public class Bucket extends AbstractContainer {
-    private final int capacity;
+
     private int current;
 
-    protected void fill() {
-        current = capacity;
+    public Bucket(int capacity) {
+        super(capacity);
+        this.current = 0;
     }
 
     @Override
-    public String toString() {
-        return this.current + "/" + this.capacity;
+    void fill() {
+        this.current = getCapacity();
     }
 
     public void empty() {
-        current = 0;
+        this.current = 0;
     }
 
+    public int getCurrent() {
+        return current;
+    }
+
+    //    @Override
+//    public int pourInto(Bucket other) {
+//        if (this.current - other.getCurrent() < other.getCapacity()) {
+//            int availableSpace = this.getCapacity() - this.getCurrent();
+//            int amount = Math.min(availableSpace, other.getCurrent());
+//            other.empty();
+//            this.setCurrent(this.getCurrent() + amount);
+//            return amount;
+//        } else {
+//            int availableSpace = other.getCapacity() - other.getCurrent();
+//            int amount = Math.min(availableSpace, this.getCurrent());
+//            other.fill();
+//            this.setCurrent(getCurrent() - amount);
+//            return amount;
+//        }
+//    }
     @Override
     public int pourInto(Bucket other) {
-        if (this.current - other.current < other.getCapacity()) {
-            int availableSpace = this.capacity - this.current;
+        if (this.current - other.getCurrent() < other.getCapacity()) {
+            int availableSpace = this.getCapacity() - this.getCurrent();
             int amount = Math.min(availableSpace, other.getCurrent());
             other.empty();
             this.current += amount;
             return amount;
         } else {
-            int availableSpace = other.capacity - other.current;
+            int availableSpace = other.getCapacity() - other.getCurrent();
             int amount = Math.min(availableSpace, this.getCurrent());
             other.fill();
             this.current -= amount;
@@ -35,17 +56,9 @@ public class Bucket extends AbstractContainer {
         }
     }
 
-    public Bucket(int capacity) {
-        this.capacity = capacity;
-        this.current = 0;
-    }
-
-    public int getCapacity() {
-        return capacity;
-    }
-
-    public int getCurrent() {
-        return current;
+    @Override
+    public String toString() {
+        return this.getCurrent() + "/" + this.getCapacity();
     }
 }
 
