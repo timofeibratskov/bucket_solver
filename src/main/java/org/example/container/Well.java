@@ -17,7 +17,7 @@ public class Well extends AbstractContainer {
     }
 
     @Override
-    public int pourInto(Bucket bucket) {
+    public <T extends AbstractBucket> int pourInto(T bucket) {
         bucket.fill();
         this.availableWater -= bucket.getCapacity();
         return counter.count(this);
@@ -45,7 +45,7 @@ public class Well extends AbstractContainer {
             return amount;
         }
 
-        int getWaterCount() {
+        private int getWaterCount() {
             return waterCount;
         }
 

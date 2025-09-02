@@ -2,7 +2,6 @@ package org.example.container;
 
 public abstract class AbstractContainer {
     private final int capacity;
-    //private int current;
 
     AbstractContainer(int capacity) {
         this.capacity = capacity;
@@ -16,18 +15,7 @@ public abstract class AbstractContainer {
         return capacity;
     }
 
-//    public int getCurrent() {
-//        return current;
-//    }
-
-//    protected void fill() {
-//        current = capacity;
-//    }
-
-    //    protected void setCurrent(int amount) {
-//        current = amount;
-//    }
     abstract void fill();
 
-    abstract int pourInto(Bucket bucket);
+    abstract <T extends AbstractBucket> int pourInto(T bucket);
 }
