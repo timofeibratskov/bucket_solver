@@ -19,16 +19,14 @@ public class LeakyBucketSolver implements Solver {
         this.well = new Well();
     }
 
+    @Override
     public boolean isSolver() {
-        if (target == 0) {
+        if (target == 0)
             return false;
-        }
-        if (bucket1.getCapacity() + bucket2.getCapacity() < target) {
+        if (Math.max(bucket1.getCapacity(), bucket2.getCapacity()) < target)
             return false;
-        }
-        if (target == bucket1.getCapacity() || bucket2.getCapacity() == target) {
+        if (target == bucket1.getCapacity() && bucket2.getCapacity() == target)
             return false;
-        }
         return true;
     }
 

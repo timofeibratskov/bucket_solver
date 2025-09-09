@@ -27,20 +27,42 @@ public class AppTest {
 
     @ParameterizedTest
     @CsvSource({
-            "3,5,4,yes",
-            "1,2,1,yes",
-            "7,3,1,yes",
-            "8,12,4,yes",
-            "8,8,8,yes",
-            "2,2,4,yes",
-            "2,4,3,no",
-            "5,10,6,no",
-            "7,14,5,no",
-            "3,6,2,no",
-            "1,1,3,no"
+            "2,3,5,4,yes",
+            "2,1,2,1,yes",
+            "2,7,3,1,yes",
+            "2,8,12,4,yes",
+            "2,8,8,8,yes",
+            "2,2,2,4,no",
+            "2,2,4,3,no",
+            "2,5,10,6,no",
+            "2,7,14,5,no",
+            "2,3,6,2,no",
+            "2,1,1,3,no"
     })
-    void testSolver(String capacity1, String capacity2, String target, String expected) {
-        String input = String.join("\n", capacity1, capacity2, target) + "\n";
+    void bucketTestSolver(String isLeakyBuckets, String capacity1, String capacity2, String target, String expected) {
+        String input = String.join("\n",isLeakyBuckets, capacity1, capacity2, target) + "\n";
+        String output = runMyInput(input);
+        if (expected.equals("yes")) {
+            assertTrue(output.contains("Решено!"), "Ожидалось 'Решено!' для ввода: " + input);
+        } else {
+            assertTrue(output.contains("Нет решения!"), "Ожидалось 'Нет решения!' для ввода: " + input);
+        }
+    }@ParameterizedTest
+    @CsvSource({
+            "1,3,5,4,yes",
+            "1,1,2,1,yes",//problem
+            "1,7,3,1,yes",
+            "1,8,12,4,yes",
+            "1,8,8,8,no",
+            "1,2,2,4,no",//problem
+            "1,2,4,3,yes",
+            "1,5,10,6,yes",
+            "1,7,14,5,yes",
+            "1,3,6,2,yes",
+            "1,1,1,3,no"
+    })
+    void leakyBucketTestSolver(String isLeakyBuckets, String capacity1, String capacity2, String target, String expected) {
+        String input = String.join("\n",isLeakyBuckets, capacity1, capacity2, target) + "\n";
         String output = runMyInput(input);
         if (expected.equals("yes")) {
             assertTrue(output.contains("Решено!"), "Ожидалось 'Решено!' для ввода: " + input);

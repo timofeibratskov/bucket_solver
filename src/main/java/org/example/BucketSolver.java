@@ -10,6 +10,7 @@ public class BucketSolver implements Solver {
     private final Printer printer;
     private final Well well;
 
+    @Override
     public boolean isSolver() {
         if (target == 0)
             return false;
