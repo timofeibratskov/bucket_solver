@@ -12,16 +12,19 @@ public class App {
     }
 
     public void run() {
+        int isLeakyBuckets = InputHandler.getInteger(scanner, printer, String.format(Messages.LEAKY_BUCKET_OR_NOT));
         int capacity1 = InputHandler.getInteger(scanner, printer, String.format(Messages.INPUT_VOLUME_FOR_BUCKET, 1));
         int capacity2 = InputHandler.getInteger(scanner, printer, String.format(Messages.INPUT_VOLUME_FOR_BUCKET, 2));
         int target = InputHandler.getInteger(scanner, printer, Messages.INPUT_TARGET);
 
         Solver solver;
-        if (capacity1 > capacity2) {
-            solver = new Solver(target, capacity1, capacity2, printer);
+
+        if (isLeakyBuckets == 1) {
+            solver = capacity1 > capacity2 ? new LeakyBucketSolver(target, capacity1, capacity2, printer) : new LeakyBucketSolver(target, capacity2, capacity1, printer);
         } else {
-            solver = new Solver(target, capacity2, capacity1, printer);
+            solver = capacity1 > capacity2 ? new BucketSolver(target, capacity1, capacity2, printer) : new BucketSolver(target, capacity2, capacity1, printer);
         }
+
         solver.solve();
     }
 }
