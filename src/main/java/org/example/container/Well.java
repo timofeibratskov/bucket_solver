@@ -17,15 +17,15 @@ public class Well extends AbstractContainer {
     }
 
     @Override
-    public <T extends AbstractBucket> int pourInto(T bucket) {
+    public int pourInto(AbstractBucket bucket) {
         bucket.fill();
         this.availableWater -= bucket.getCapacity();
         return counter.count(this);
     }
 
-    public void resetCounter() {
-        counter.reset();
-    }
+//    public void resetCounter() {
+//        counter.reset();
+//    }
 
     public int getAvailableWater() {
         return this.availableWater;

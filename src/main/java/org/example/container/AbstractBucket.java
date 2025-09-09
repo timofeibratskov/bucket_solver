@@ -17,19 +17,7 @@ public abstract class AbstractBucket extends AbstractContainer {
     }
 
     @Override
-    public <T extends AbstractBucket> int pourInto(T other) {
-        if (this.current - other.getCurrent() < other.getCapacity()) {
-            int availableSpace = this.getCapacity() - this.getCurrent();
-            int amount = Math.min(availableSpace, other.getCurrent());
-            other.empty();
-            this.current += amount;
-            return amount;
-        } else {
-            int availableSpace = other.getCapacity() - other.getCurrent();
-            int amount = Math.min(availableSpace, this.getCurrent());
-            other.fill();
-            this.current -= amount;
-            return amount;
-        }
+    public String toString() {
+        return this.getCurrent() + "/" + this.getCapacity();
     }
 }

@@ -17,5 +17,5 @@ public abstract class AbstractContainer {
 
     abstract void fill();
 
-    abstract <T extends AbstractBucket> int pourInto(T bucket);
+    public abstract int pourInto(AbstractBucket bucket);
 }
