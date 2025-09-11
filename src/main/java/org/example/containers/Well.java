@@ -1,25 +1,19 @@
-package org.example.container;
+package org.example.containers;
 
-public class Well extends AbstractContainer {
+public class Well extends WaterContainer {
 
     private final WaterCounter counter;
-    private int availableWater;
 
     public Well() {
-        super();
-        this.availableWater = this.getCapacity();
+        super(Integer.MAX_VALUE);
+        this.current = this.getCapacity();
         this.counter = new WaterCounter();
     }
 
     @Override
-    void fill() {
-        this.availableWater = getCapacity();
-    }
-
-    @Override
-    public int pourInto(AbstractBucket bucket) {
+    public int pourInto(EmptyableContainer bucket) {
         bucket.fill();
-        this.availableWater -= bucket.getCapacity();
+        this.current -= bucket.getCapacity();
         return counter.count(this);
     }
 
@@ -28,7 +22,7 @@ public class Well extends AbstractContainer {
 //    }
 
     public int getAvailableWater() {
-        return this.availableWater;
+        return this.current;
     }
 
     public int getWaterCount() {

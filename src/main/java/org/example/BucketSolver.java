@@ -1,7 +1,7 @@
 package org.example;
 
-import org.example.container.Bucket;
-import org.example.container.Well;
+import org.example.containers.Bucket;
+import org.example.containers.Well;
 
 public class BucketSolver implements Solver {
     private final int target;

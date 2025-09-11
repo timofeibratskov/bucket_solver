@@ -1,13 +1,13 @@
 package org.example;
 
-import org.example.container.AbstractBucket;
-import org.example.container.LeakyBucket;
-import org.example.container.Well;
+import org.example.containers.EmptyableContainer;
+import org.example.containers.LeakyBucket;
+import org.example.containers.Well;
 
 public class LeakyBucketSolver implements Solver {
     private final int target;
-    private final AbstractBucket bucket1;
-    private final AbstractBucket bucket2;
+    private final EmptyableContainer bucket1;
+    private final EmptyableContainer bucket2;
     private final Printer printer;
     private final Well well;
 
