@@ -13,38 +13,26 @@ public class Well extends WaterContainer {
     @Override
     public int pourInto(EmptyableContainer bucket) {
         bucket.fill();
-        this.current -= bucket.getCapacity();
-        return counter.count(this);
-    }
-
-//    public void resetCounter() {
-//        counter.reset();
-//    }
-
-    public int getAvailableWater() {
-        return this.current;
+        int amount = bucket.getCapacity();
+        this.current -= amount;
+        counter.add(amount);
+        this.fill();
+        return amount;
     }
 
     public int getWaterCount() {
         return counter.getWaterCount();
     }
 
-    private class WaterCounter {
+    private static class WaterCounter {
         private int waterCount = 0;
 
-        private int count(Well well) {
-            int amount = well.getCapacity() - well.getAvailableWater();
+        private void add(int amount) {
             waterCount += amount;
-            well.fill();
-            return amount;
         }
 
         private int getWaterCount() {
             return waterCount;
-        }
-
-        private void reset() {
-            waterCount = 0;
         }
     }
 }

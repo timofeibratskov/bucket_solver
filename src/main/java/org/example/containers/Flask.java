@@ -8,7 +8,7 @@ public class Flask extends EmptyableContainer implements Boilable, Condensable {
 
     @Override
     public void boil() {
-        if (current > 0) {
+        if (this.current - 1 >= 0) {
             this.current -= 1;
         }
     }
