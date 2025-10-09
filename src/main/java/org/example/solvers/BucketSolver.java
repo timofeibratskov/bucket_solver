@@ -1,5 +1,8 @@
-package org.example;
+package org.example.solvers;
 
+import org.example.MathUtils;
+import org.example.Messages;
+import org.example.Printer;
 import org.example.containers.Bucket;
 import org.example.containers.Well;
 
@@ -12,8 +15,6 @@ public class BucketSolver implements Solver {
 
     @Override
     public boolean isSolver() {
-        if (target == 0)
-            return false;
         if (Math.max(bucket1.getCapacity(), bucket2.getCapacity()) < target)
             return false;
         return target % MathUtils.gcd(bucket1.getCapacity(), bucket2.getCapacity()) == 0;
@@ -31,24 +32,24 @@ public class BucketSolver implements Solver {
     public void solve() {
         if (isSolver()) {
             if (target == bucket1.getCapacity() || target == bucket2.getCapacity()) {
-                printer.print(String.format(Messages.TARGET_FROM_ONE_BUCKET, target));
+                printer.print(String.format(Messages.TARGET_FROM_ONE_CONTAINER, target));
                 well.pourInto(bucket1.getCapacity() == target ? bucket1 : bucket2);
             }
             while (bucket1.getCurrent() != target && bucket2.getCurrent() != target) {
                 if (bucket2.getCurrent() == bucket2.getCapacity()) {
                     bucket2.empty();
-                    printer.print(String.format(Messages.EMPTIED_BUCKET, bucket2.getCapacity()));
+                    printer.print(String.format(Messages.EMPTIED_CONTAINER, bucket2.getCapacity()));
                 }
                 if (bucket1.getCurrent() == 0) {
                     well.pourInto(bucket1);
-                    printer.print(String.format(Messages.FILLED_BUCKET, bucket1.getCapacity()));
+                    printer.print(String.format(Messages.FILLED_CONTAINER, bucket1.getCapacity()));
                 }
                 if (bucket1.getCurrent() < bucket2.getCapacity()) {
                     printer.print(String.format(Messages.POURED_WATER, bucket2.pourInto(bucket1), bucket1.getCapacity(), bucket2.getCapacity()));
                 } else {
                     printer.print(String.format(Messages.POURED_WATER, bucket1.pourInto(bucket2), bucket2.getCapacity(), bucket1.getCapacity()));
                 }
-                printer.print(String.format(Messages.CURRENT_BUCKET_STATE, bucket1, bucket2));
+                printer.print(String.format(Messages.CURRENT_CONTAINER_STATE, bucket1, bucket2));
             }
             printer.print(Messages.SOLVED);
             printer.print(String.format(Messages.WATER_USED, well.getWaterCount()));

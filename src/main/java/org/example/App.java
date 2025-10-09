@@ -1,5 +1,9 @@
 package org.example;
 
+import org.example.containers.EmptyableContainer;
+import org.example.factories.ContainerFactoryProvider;
+import org.example.solvers.UniversalSolver;
+
 import java.util.Scanner;
 
 public class App {
@@ -12,19 +16,22 @@ public class App {
     }
 
     public void run() {
-        int isLeakyBuckets = InputHandler.getInteger(scanner, printer, String.format(Messages.LEAKY_BUCKET_OR_NOT));
-        int capacity1 = InputHandler.getInteger(scanner, printer, String.format(Messages.INPUT_VOLUME_FOR_BUCKET, 1));
-        int capacity2 = InputHandler.getInteger(scanner, printer, String.format(Messages.INPUT_VOLUME_FOR_BUCKET, 2));
+        int capacity1 = InputHandler.getInteger(scanner, printer, String.format(Messages.INPUT_VOLUME_FOR_CONTAINER, 1));
+        int inp1 = InputHandler.getInteger(scanner, printer, Messages.INPUT_CHOICE_FOR_CONTAINER);
+        EmptyableContainer container1 = ContainerFactoryProvider.getFactory(inp1).createContainer(capacity1);
+
+        int capacity2 = InputHandler.getInteger(scanner, printer, String.format(Messages.INPUT_VOLUME_FOR_CONTAINER, 2));
+        int inp2 = InputHandler.getInteger(scanner, printer, Messages.INPUT_CHOICE_FOR_CONTAINER);
+        EmptyableContainer container2 = ContainerFactoryProvider.getFactory(inp2).createContainer(capacity2);
+
         int target = InputHandler.getInteger(scanner, printer, Messages.INPUT_TARGET);
 
-        Solver solver;
-
-        if (isLeakyBuckets == 1) {
-            solver = capacity1 > capacity2 ? new LeakyBucketSolver(target, capacity1, capacity2, printer) : new LeakyBucketSolver(target, capacity2, capacity1, printer);
+        UniversalSolver solver;
+        if (container1.getCapacity() > container2.getCapacity()) {
+            solver = new UniversalSolver(target, container1, container2, printer);
         } else {
-            solver = capacity1 > capacity2 ? new BucketSolver(target, capacity1, capacity2, printer) : new BucketSolver(target, capacity2, capacity1, printer);
+            solver = new UniversalSolver(target, container2, container1, printer);
         }
-
         solver.solve();
     }
 }

@@ -1,4 +1,4 @@
-package org.example;
+package org.example.solvers;
 
 public interface Solver {
     void solve();
